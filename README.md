@@ -34,6 +34,30 @@ git switch work
 
 大部分规则集来自 [`MetaCubeX/meta-rules-dat`](https://github.com/MetaCubeX/meta-rules-dat)，脚本会生成相应的 `rule-providers` 配置。
 
+### Antigravity：系统代理模式（不开 TUN）
+
+Antigravity 域名复用现有 `💬 AI 服务` 策略组，不新增策略组；出口跟随该组的当前选择。这些域名规则位于脚本的通用 AI、Google 和广告规则之前。
+
+| 用途 | 域名 |
+| --- | --- |
+| 站点 | `antigravity.google`、`antigravity.google.com` 及其子域名 |
+| 登录与资料 | `accounts.google.com`、`oauth2.googleapis.com`、`www.googleapis.com`、`lh3.googleusercontent.com` |
+| 后台 API | `cloudcode-pa.googleapis.com`、`daily-cloudcode-pa.googleapis.com`、`aicode.googleapis.com`、`aiplatform.googleapis.com`、`generativelanguage.googleapis.com` |
+| 更新下载 | `edgedl.me.gvt1.com`、`storage.googleapis.com` |
+
+来源：[Google 官方扩展的代理与网络清单](https://marketplace.visualstudio.com/items?itemName=google.google-antigravity)、[Google 论坛中的独立应用启动日志](https://discuss.ai.google.dev/t/antigravity-v2-0-0-account-setup-fails-after-google-oauth-code-assist-backend-500-502-and-daily-cloudcode-timeout/145421)。此处覆盖个人版常用端点；企业版区域和 mTLS 端点见[企业网络清单](https://antigravity.google/docs/enterprise/#network-allowlists-and-mtls-endpoints)，仍由现有通用规则处理。
+
+登录、头像、Google API 和更新域名由多个应用共用；Mihomo 按域名分流，因此其他应用访问这些相同域名时，也会命中本组。没有把整个 `googleapis.com` 或 `googleusercontent.com` 改走 AI 服务。
+
+使用步骤：
+
+1. 在 Clash Party 中使用此覆写脚本，开启**系统代理**，选择**规则模式**，保持 TUN 关闭。
+2. 在现有 `💬 AI 服务` 组选择可用出口；该选择同时影响组内其他 AI 服务。
+3. 若后台进程没有继承系统代理，在 Antigravity 的编辑器设置中指定 `http.proxy`，或从设置了 `HTTP_PROXY` / `HTTPS_PROXY` 的终端启动应用。端口使用 Clash Party 实际的 HTTP / mixed 端口，例如 `http://127.0.0.1:7890`；`HTTPS_PROXY` 也使用该 HTTP 代理地址。本地回调和 RPC 应绕过代理，`NO_PROXY` 可设为 `localhost,127.0.0.1,::1`。完全退出应用后再启动，让子进程继承环境变量。
+4. 在 Clash Party 的连接列表中检查后台 API 是否进入 `💬 AI 服务`。未进入代理的连接无法靠分流规则接管；已有订阅规则仍优先于脚本规则，若先命中通用 Google / IP 规则，需要调整订阅的规则顺序。
+
+本次仅修改仓库脚本，不修改本机 Antigravity 设置、环境变量或 Clash Party 开关。
+
 ### 地区策略组
 
 脚本根据节点名称识别香港、台湾、日本、美国、新加坡、韩国、英国、德国等 20 个地区。

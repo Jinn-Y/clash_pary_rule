@@ -23,6 +23,22 @@ const rules = [
   "DOMAIN-KEYWORD,starpay,DIRECT",
   "DOMAIN-KEYWORD,atlassian,DIRECT",
 
+  // Google 官方网络清单：域名分流适用于系统 HTTP(S) 代理，无需 TUN。
+  // https://marketplace.visualstudio.com/items?itemName=google.google-antigravity
+  "DOMAIN-SUFFIX,antigravity.google,💬 AI 服务",
+  "DOMAIN-SUFFIX,antigravity.google.com,💬 AI 服务",
+  "DOMAIN,accounts.google.com,💬 AI 服务",
+  "DOMAIN,oauth2.googleapis.com,💬 AI 服务",
+  "DOMAIN,www.googleapis.com,💬 AI 服务",
+  "DOMAIN,lh3.googleusercontent.com,💬 AI 服务",
+  "DOMAIN,cloudcode-pa.googleapis.com,💬 AI 服务",
+  "DOMAIN,daily-cloudcode-pa.googleapis.com,💬 AI 服务",
+  "DOMAIN,aicode.googleapis.com,💬 AI 服务",
+  "DOMAIN,aiplatform.googleapis.com,💬 AI 服务",
+  "DOMAIN,generativelanguage.googleapis.com,💬 AI 服务",
+  "DOMAIN,edgedl.me.gvt1.com,💬 AI 服务",
+  "DOMAIN,storage.googleapis.com,💬 AI 服务",
+
   "DOMAIN-SUFFIX,turingfraud.net,💹 交易所",
   "DOMAIN,firebaseinstallations.googleapis.com,💹 交易所",
   "RULE-SET,category-ads-all,🛑 广告拦截",
